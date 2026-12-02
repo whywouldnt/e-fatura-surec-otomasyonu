@@ -25,18 +25,18 @@
   <g>
     <rect x="40" y="112" width="208" height="176" rx="16" fill="#111a2c" stroke="#2aabee" stroke-opacity="0.55"/>
     <text x="58" y="140" class="n" fill="#2aabee">01 · GİRDİ</text>
-    <text x="58" y="176" font-size="28">📷 ✍️</text>
-    <text x="58" y="210" class="t">Fotoğraf veya metin</text>
-    <text x="58" y="234" class="s">Çetele defteri, adisyon,</text>
-    <text x="58" y="252" class="s">serbest yazılmış mesaj</text>
+    <text x="58" y="176" font-size="28">🎙 ✍️ 📷</text>
+    <text x="58" y="210" class="t">Metin, ses, fotoğraf</text>
+    <text x="58" y="234" class="s">Serbest mesaj, sesli not,</text>
+    <text x="58" y="252" class="s">çetele defteri, adisyon</text>
     <text x="58" y="270" class="s">— Telegram'dan</text>
   </g>
   <g>
     <rect x="268" y="112" width="208" height="176" rx="16" fill="#111a2c" stroke="#a78bfa" stroke-opacity="0.55"/>
     <text x="286" y="140" class="n" fill="#a78bfa">02 · AYRIŞTIRMA</text>
     <text x="286" y="176" font-size="28">🧠</text>
-    <text x="286" y="210" class="t">Çok modlu LLM</text>
-    <text x="286" y="234" class="s">Gemini / MiMo, yedek</text>
+    <text x="286" y="210" class="t">LLM + Whisper</text>
+    <text x="286" y="234" class="s">Groq, yedek sağlayıcı</text>
     <text x="286" y="252" class="s">modelle; şemaya bağlı</text>
     <text x="286" y="270" class="s">yapılandırılmış JSON</text>
   </g>
