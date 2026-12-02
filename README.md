@@ -4,11 +4,12 @@
 
 <br/>
 
-[![Durum](https://img.shields.io/badge/durum-pilot%20·%20ilk%20canlı%20kesim%20Aralık%202026-f59e0b?style=flat-square)](#-yol-haritası)
+[![Durum](https://img.shields.io/badge/durum-canlıda%20·%20ilk%20gerçek%20kesim%20Aralık%202026-22c55e?style=flat-square)](#-yol-haritası)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Telegram](https://img.shields.io/badge/Telegram-Bot%20API-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots/api)
 [![UBL-TR](https://img.shields.io/badge/UBL--TR-2.1-0f766e?style=flat-square)](#-teknoloji)
-[![Testler](https://img.shields.io/badge/testler-303%20geçiyor-22c55e?style=flat-square&logo=pytest&logoColor=white)](#-sayılarla)
+[![Testler](https://img.shields.io/badge/testler-799%20geçiyor-22c55e?style=flat-square&logo=pytest&logoColor=white)](#-sayılarla)
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](#-teknoloji)
 [![Docker](https://img.shields.io/badge/Docker-7%2F24-2496ED?style=flat-square&logo=docker&logoColor=white)](#-altyapı)
 
 **[Nasıl çalışır](#-nasıl-çalışır) · [Mimari](#-mimari) · [Güvenlik ağı](#-güvenlik-ağı) · [Altyapı](#-altyapı) · [Yol haritası](#-yol-haritası) · [İletişim](#-iletişim)**
@@ -25,7 +26,9 @@ Fırın her gün onlarca bakkala, markete ve büfeye ekmek dağıtıyor. Teslima
 
 Bu iş saatler alıyor ve hata affetmiyor. Kesilmiş bir faturayı geri almak zahmetli, numaralar müteselsil, bir kuruşluk fark bile sorun.
 
-**Bu bot o saatleri bir mesaja indiriyor:** defterin fotoğrafını çek ya da aklındakini yaz. Gerisini bot hazırlar, sen yalnızca onaylarsın.
+**Bu bot o saatleri bir mesaja indiriyor:** aklındakini yaz ya da sesli mesajla söyle, istersen defterin fotoğrafını gönder. Gerisini bot hazırlar, sen yalnızca onaylarsın.
+
+Fırınla başladı, bugün su bayisi, yumurta, mermer ve berber gibi farklı KDV düzenine sahip sektörlere ve birden fazla firmayı yöneten mali müşavirlere de hizmet verecek şekilde genişledi.
 
 ---
 
@@ -39,7 +42,7 @@ Bu iş saatler alıyor ve hata affetmiyor. Kesilmiş bir faturayı geri almak za
 
 | | |
 |:--|:--|
-| **1 · Gönder** | Çetele defterinin fotoğrafı ya da serbest bir mesaj: `yıldız 1200 ekmek 8,5 tl, çınar 400 simit`. Yazım hatası, kısaltma, Türkçe karakter eksikliği sorun değil. |
+| **1 · Gönder** | Serbest bir mesaj (`yıldız 1200 ekmek 8,5 tl, çınar 400 simit`), bir **sesli mesaj** ya da çetele fotoğrafı. Yazım hatası, kısaltma, Türkçe karakter eksikliği sorun değil. |
 | **2 · Kontrol et** | Bot esnafı rehberden bulur, e-Fatura mı e-Arşiv mi olduğunu belirler, KDV'yi hesaplar ve tarihi dönem sonuna (önceki ayın son günü) ayarlar. Sonuç tek bir **taslak kartında** görünür. |
 | **3 · Onayla** | `✅ Onayla ve Kes` ile faturalar UBL-TR 2.1 olarak Veriban'a gider. PDF'ler ve muhasebeciye hazır **icmal (CSV)** aynı sohbete döner. |
 
@@ -50,7 +53,7 @@ Bu iş saatler alıyor ve hata affetmiyor. Kesilmiş bir faturayı geri almak za
 ## 🏗 Mimari
 
 <div align="center">
-<img src="assets/akis.svg" alt="İşlem hattı: girdi → çok modlu LLM ayrıştırma → deterministik hesap → insan onayı → Veriban SOAP" width="100%">
+<img src="assets/akis.svg" alt="İşlem hattı: girdi → LLM ayrıştırma → deterministik hesap → insan onayı → Veriban SOAP" width="100%">
 </div>
 
 <br/>
@@ -82,8 +85,8 @@ LLM'in işi dağınık girdiyi şemaya bağlı yapılandırılmış veriye çevi
 <tr>
 <td width="50%" valign="top">
 
-### 📷 El yazısını okur
-Çetele, adisyon ve fiş fotoğraflarını satır satır çözer. Esnafın gündelik takma adlarını ("bizim köşedeki bakkal") resmi ünvan ve VKN ile eşleştirir.
+### 🎙 Yazı, ses, fotoğraf
+Serbest metni ve sesli mesajı (konuşmadan metne) aynı akışla okur; fotoğraf da desteklenir. Esnafın gündelik takma adlarını ("bizim köşedeki bakkal") resmi ünvan ve VKN ile eşleştirir.
 
 </td>
 <td width="50%" valign="top">
@@ -97,13 +100,13 @@ LLM'in işi dağınık girdiyi şemaya bağlı yapılandırılmış veriye çevi
 <td valign="top">
 
 ### 📇 Kendi rehberini kurar
-`/rehber_guncelle` geçmiş bir yılın faturalarından esnaf rehberini senkronize eder. Yeni esnaf için `/musteri_ekle` yeterli.
+`/rehber_guncelle` son bir yılın faturalarından esnaf rehberini senkronize eder. Rehberde olmayan alıcı GİB'den sorgulanır ve **onay kartıyla** eklenir; bot kimseyi kendiliğinden kaydetmez.
 
 </td>
 <td valign="top">
 
 ### 🔁 Hataya affedici
-Portalda silinen taslağın numarası `/numara_geri` ile geri alınır. `/iptal` yalnızca o sohbetin taslaklarını temizler.
+Portalda silinen taslağın numarası `/numara_geri` ile geri alınır. `/iptal` yalnızca o sohbetin taslaklarını temizler. `/fatura_bul Ahmet Bakkal mart` geçmiş PDF'leri getirir.
 
 </td>
 </tr>
@@ -121,6 +124,20 @@ Her LLM çağrısı token bazında sayılır. `/kullanim` aylık maliyeti işlet
 
 </td>
 </tr>
+<tr>
+<td valign="top">
+
+### 🏪 Sektöre göre profil
+Fırın, su bayi, yumurta, mermer, berber: her sektörün kendi ürün sözlüğü ve KDV oranları var. Yeni sektör bir profil eklemek kadar kolay.
+
+</td>
+<td valign="top">
+
+### 👔 Mali müşavir modu
+Tek bot, birden çok firma. `/firma` ile hangi mükellef adına çalışılacağı seçilir; her firmanın ayarı, rehberi ve numarası ayrı tutulur.
+
+</td>
+</tr>
 </table>
 
 ---
@@ -134,6 +151,8 @@ Resmi bir belge kesen yazılımda "çoğunlukla doğru" yeterli değil. Bu yüzd
 | Yabancı biri bota yazar | Yalnızca beyaz listedeki Telegram kimlikleri yanıt alır, gerisi sessizce yok sayılır |
 | Aynı fatura iki kez kesilir | Asenkron kilit + çift tıklama koruması + belirsiz durumda `PENDING` (tekrar yok) |
 | Yanlış fatura doğrudan GİB'e gider | **Taslak modu**: e-Fatura portalda taslak olarak bekler, insan kesinleştirir |
+| Otonom modda yanlış kesim | Onaysız kesim yalnızca rehberde tam eşleşme, tutar mutabakatı ve üst limit birlikte sağlanınca; biri eksikse taslak kartına düşer |
+| Yanlış kişi rehbere girer | Yeni alıcı kaydı her zaman onay kartından geçer; nihai tüketici TCKN'si kimlik sayılmaz |
 | Geliştirme sırasında gerçek istek atılır | **DRY_RUN**: Veriban'a hiç istek gitmez, yalnızca yerel XML üretilir |
 | Gizli anahtar günlüğe sızar | Token maskeleme ve buna özel regresyon testi |
 | Bot sessizce çöker | Docker healthcheck + heartbeat + hata anında yöneticiye Telegram uyarısı |
@@ -154,6 +173,7 @@ Resmi bir belge kesen yazılımda "çoğunlukla doğru" yeterli değil. Bu yüzd
 - **Tek komutla yeni müşteri:** `yeni_musteri.sh` klasörü ve şablonu güvenli varsayılanlarla (DRY_RUN + taslak) hazırlar. `guncelle_hepsi.sh` tüm kopyaları tek seferde günceller.
 - **Sıfır bütçeye sığdırılmış:** Bulut sağlayıcının ücretsiz katmanındaki bir VM, ücretsiz disk ve otomatik bütçe uyarısı. Aylık altyapı gideri yalnızca genel IP adresi (~4 $).
 - **Sertleştirilmiş sunucu:** fail2ban, otomatik güvenlik güncellemeleri, salt-okunur deploy anahtarı.
+- **Yönetim:** Her kopyada durum paneli; sunucuda tüm işletmeleri tek ekrandan izleyen, yalnızca SSH tüneliyle erişilen yönetim konsolu.
 
 ---
 
@@ -162,10 +182,10 @@ Resmi bir belge kesen yazılımda "çoğunlukla doğru" yeterli değil. Bu yüzd
 | Katman | Kullanılan |
 |:--|:--|
 | Arayüz | `python-telegram-bot` (asenkron), inline onay kartları, rol bazlı komut menüsü |
-| Okuma | Çok modlu LLM (Gemini, yedek model ve alternatif sağlayıcı ile), şemaya bağlı çıktı |
+| Okuma | LLM ile şemaya bağlı JSON (Groq ana sağlayıcı; MiMo ve Gemini alternatif), Whisper ile konuşmadan metne |
 | Çekirdek | Python 3.12, Pydantic v2, `decimal.Decimal` |
 | Entegrasyon | Veriban SOAP (`httpx`), UBL-TR 2.1, e-Fatura + e-Arşiv |
-| Çalıştırma | Docker, Docker Compose, healthcheck, Linux VM |
+| Çalıştırma | Docker, Docker Compose, healthcheck, Linux VM, FastAPI yönetim konsolu |
 | Kalite | pytest (birim, entegrasyon, güvenlik regresyonu), GitHub Actions CI, Veriban test ortamında e2e |
 
 ---
@@ -174,9 +194,9 @@ Resmi bir belge kesen yazılımda "çoğunlukla doğru" yeterli değil. Bu yüzd
 
 <div align="center">
 
-| **303** | **~9.200** | **~9.900** | **6 / 6** | **3** |
+| **799** | **~14.000** | **~15.400** | **5** | **3** |
 |:--:|:--:|:--:|:--:|:--:|
-| otomatik test | satır uygulama kodu | satır test kodu | Veriban test ortamı e2e | kullanıcı adımı: gönder, kontrol et, onayla |
+| otomatik test | satır uygulama kodu | satır test kodu | sektör profili | kullanıcı adımı: gönder, kontrol et, onayla |
 
 </div>
 
@@ -191,11 +211,12 @@ Resmi bir belge kesen yazılımda "çoğunlukla doğru" yeterli değil. Bu yüzd
 | ✅ | Veriban test ortamında uçtan uca doğrulama | Tamam |
 | ✅ | 7/24 bulut sunucu, izleme, yedek, sertleştirme | Tamam |
 | ✅ | Rol bazlı `/` komut menüsü | Tamam |
-| 🟡 | **İlk gerçek kesim:** fırının Kasım faturaları | 1-7 Aralık 2026 |
-| ⏳ | İkinci işletmeyle pilot | Aralık 2026 |
-| ⏳ | Sesli mesajdan fatura | Planlandı |
-| ⏳ | Birden fazla işletmeyi izleyen yönetim paneli | Planlandı |
-| ⏳ | Fırın dışı sektörler (farklı KDV oranları, ürün tanıma) | Planlandı |
+| ✅ | Sesli mesajdan fatura | Tamam |
+| ✅ | Durum paneli ve tüm işletmeleri izleyen yönetim konsolu | Tamam |
+| ✅ | Fırın dışı sektörler (su bayi, yumurta, mermer, berber) | Tamam |
+| ✅ | Mali müşavir modu: tek bot, çok firma | Tamam |
+| 🟡 | **İlk gerçek kesim:** fırının Kasım faturaları, canlı sistemde taslak modunda | Aralık 2026 |
+| ⏳ | Mali müşavirlerle demo ve ikinci işletmeyle pilot | Aralık 2026 |
 | ⏳ | Veriban dışı entegratörler için adaptör katmanı | Planlandı |
 
 ---
@@ -226,12 +247,13 @@ Kendi işletmeniz için denemek, işbirliği ya da sadece mimari hakkında konu�
 
 A Telegram bot built for a family bakery in Türkiye. The bakery delivers bread to dozens of small shops and logs every delivery by hand. Once a month, all of it must become official e-invoices (e-Fatura / e-Arşiv).
 
-You send a photo of the ledger or a free-form message. A multimodal LLM extracts structured data. All matching, VAT and totals are computed by deterministic Python (`Decimal`); **the AI reads, the code calculates**. A human approves a draft card with one tap, and the invoices go to the Veriban integrator over SOAP as UBL-TR 2.1, with PDFs and an accountant-ready CSV summary sent back to the chat.
+You send a free-form text or voice message (or a photo of the ledger). An LLM extracts structured data. All matching, VAT and totals are computed by deterministic Python (`Decimal`); **the AI reads, the code calculates**. A human approves a draft card with one tap, and the invoices go to the Veriban integrator over SOAP as UBL-TR 2.1, with PDFs and an accountant-ready CSV summary sent back to the chat.
 
 - Safety first: allow-listed users, draft mode, dry-run mode, `PENDING` state instead of ever re-issuing on an ambiguous response, sequential-number protection
 - Each business runs as its own isolated Docker container on a hardened Linux VM, provisioned by a single script, for about $4/month of infrastructure
-- 303 automated tests plus an end-to-end suite against the integrator's test environment
-- Status: pilot. First live invoicing run is in December 2026
+- Sector profiles (bakery, water, eggs, marble, barber) and an accountant mode: one bot, many client companies
+- 799 automated tests in GitHub Actions CI, plus an end-to-end suite against the integrator's test environment
+- Status: live. The first real invoicing run is under way in December 2026, in draft mode
 
 Source code is private; this repository is a showcase.
 
