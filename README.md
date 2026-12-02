@@ -215,9 +215,7 @@ Resmi bir belge kesen yazılımda "çoğunlukla doğru" yeterli değil. Bu yüzd
 | ✅ | Durum paneli ve tüm işletmeleri izleyen yönetim konsolu | Tamam |
 | ✅ | Fırın dışı sektörler (su bayi, yumurta, mermer, berber) | Tamam |
 | ✅ | Mali müşavir modu: tek bot, çok firma | Tamam |
-| 🟡 | **İlk gerçek kesim:** fırının Kasım faturaları, canlı sistemde taslak modunda | Aralık 2026 |
-| ⏳ | Mali müşavirlerle demo ve ikinci işletmeyle pilot | Aralık 2026 |
-| ⏳ | Veriban dışı entegratörler için adaptör katmanı | Planlandı |
+| ✅ | **İlk gerçek kesim:** fırının Kasım faturaları canlı sistemde kesildi | Tamam · Aralık 2026 |
 
 ---
 
@@ -253,7 +251,7 @@ You send a free-form text or voice message (or a photo of the ledger). An LLM ex
 - Each business runs as its own isolated Docker container on a hardened Linux VM, provisioned by a single script, for about $4/month of infrastructure
 - Sector profiles (bakery, water, eggs, marble, barber) and an accountant mode: one bot, many client companies
 - 799 automated tests in GitHub Actions CI, plus an end-to-end suite against the integrator's test environment
-- Status: live. The first real invoicing run is under way in December 2026, in draft mode
+- Status: live. The first real invoicing run was completed in December 2026
 
 Source code is private; this repository is a showcase.
 
