@@ -55,12 +55,12 @@
     <text x="795" y="266" text-anchor="middle" font-size="12" fill="#64748b">sonraki işletme</text>
   </g>
 
-  <!-- Veriban -->
+  <!-- Entegratör -->
   <g>
     <rect x="970" y="130" width="190" height="150" rx="16" fill="#111a2c" stroke="#f472b6" stroke-opacity="0.6"/>
     <text x="1065" y="186" text-anchor="middle" font-size="28">🧾</text>
-    <text x="1065" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Veriban</text>
-    <text x="1065" y="254" text-anchor="middle" font-size="12" fill="#94a3b8">e-Fatura · e-Arşiv SOAP</text>
+    <text x="1065" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">Entegratör</text>
+    <text x="1065" y="254" text-anchor="middle" font-size="12" fill="#94a3b8">Veriban · Uyumsoft · İzibiz</text>
   </g>
 
   <g stroke-width="2.5" fill="none">

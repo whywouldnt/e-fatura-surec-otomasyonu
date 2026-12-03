@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="İşlem hattı: girdi, yapay zeka ayrıştırma, deterministik hesap, insan onayı, Veriban SOAP">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="İşlem hattı: girdi, yapay zeka ayrıştırma, deterministik hesap, insan onayı, entegratör SOAP">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b1220"/>
@@ -26,7 +26,7 @@
     <rect x="40" y="112" width="208" height="176" rx="16" fill="#111a2c" stroke="#2aabee" stroke-opacity="0.55"/>
     <text x="58" y="140" class="n" fill="#2aabee">01 · GİRDİ</text>
     <text x="58" y="176" font-size="28">🎙 ✍️ 📷</text>
-    <text x="58" y="210" class="t">Metin, ses, fotoğraf</text>
+    <text x="58" y="210" class="t">Metin ve sesli mesaj</text>
     <text x="58" y="234" class="s">Serbest mesaj, sesli not,</text>
     <text x="58" y="252" class="s">çetele defteri, adisyon</text>
     <text x="58" y="270" class="s">— Telegram'dan</text>
@@ -62,7 +62,7 @@
     <rect x="952" y="112" width="208" height="176" rx="16" fill="#111a2c" stroke="#f472b6" stroke-opacity="0.55"/>
     <text x="970" y="140" class="n" fill="#f472b6">05 · KESİM</text>
     <text x="970" y="176" font-size="28">🧾</text>
-    <text x="970" y="210" class="t">Veriban SOAP</text>
+    <text x="970" y="210" class="t">Entegratör SOAP</text>
     <text x="970" y="234" class="s">UBL-TR 2.1 XML, ZIP+MD5,</text>
     <text x="970" y="252" class="s">kuyruk takibi → PDF +</text>
     <text x="970" y="270" class="s">muhasebe icmali (CSV)</text>

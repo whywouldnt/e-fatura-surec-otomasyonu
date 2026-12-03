@@ -48,14 +48,14 @@
       <text x="64" y="170" font-size="54" font-weight="800" fill="#f8fafc" letter-spacing="-1">Defterden faturaya,</text>
       <text x="64" y="232" font-size="54" font-weight="800" fill="#fbbf24" letter-spacing="-1">tek mesajla.<tspan class="blink" fill="#fbbf24" font-weight="300">|</tspan></text>
 
-      <text x="64" y="282" font-size="19" fill="#cbd5e1">Metni, sesli mesajı ya da çetele fotoğrafını okur, KDV'yi kuruşu</text>
+      <text x="64" y="282" font-size="19" fill="#cbd5e1">Serbest metni ya da sesli mesajı okur, KDV'yi kuruşu</text>
       <text x="64" y="308" font-size="19" fill="#cbd5e1">kuruşuna hesaplar, tek onayla resmi e-Fatura / e-Arşiv olarak keser.</text>
 
       <g font-size="13" font-weight="600">
         <rect x="64" y="342" width="132" height="30" rx="8" fill="#1e293b" stroke="#334155"/>
         <text x="130" y="362" text-anchor="middle" fill="#e2e8f0">UBL-TR 2.1</text>
         <rect x="206" y="342" width="132" height="30" rx="8" fill="#1e293b" stroke="#334155"/>
-        <text x="272" y="362" text-anchor="middle" fill="#e2e8f0">Veriban SOAP</text>
+        <text x="272" y="362" text-anchor="middle" fill="#e2e8f0">3 entegratör</text>
         <rect x="348" y="342" width="132" height="30" rx="8" fill="#1e293b" stroke="#334155"/>
         <text x="414" y="362" text-anchor="middle" fill="#e2e8f0">Decimal KDV</text>
         <rect x="490" y="342" width="132" height="30" rx="8" fill="#1e293b" stroke="#334155"/>
