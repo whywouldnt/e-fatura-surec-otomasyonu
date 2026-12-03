@@ -80,7 +80,7 @@
     <!-- sonuç -->
     <g class="in3">
       <rect x="80" y="578" width="324" height="58" rx="16" fill="#182533"/>
-      <text x="96" y="602" font-size="13" font-weight="700" fill="#4ade80">✅ 2 fatura Veriban'a iletildi</text>
+      <text x="96" y="602" font-size="13" font-weight="700" fill="#4ade80">✅ 2 fatura entegratöre iletildi</text>
       <text x="96" y="622" font-size="11" fill="#8ba1b8">📄 PDF'ler + icmal_2026-11.csv ekte</text>
     </g>
 
